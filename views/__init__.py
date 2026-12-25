@@ -1,0 +1,1 @@
+"""VibeSpace views package."""
