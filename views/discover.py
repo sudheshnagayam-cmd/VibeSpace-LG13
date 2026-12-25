@@ -29,7 +29,8 @@ from utils.visualization_utils import (
 )
 
 
-def _sync_preset_from_sliders() -> None:
+def _sync_preset_from_sliders(key: str) -> None:
+    st.session_state[key] = st.session_state[f"_disc_{key}"]
     st.session_state["mood_preset"] = "Custom Mood"
 
 
@@ -87,38 +88,45 @@ def render_discover(movies_df: pd.DataFrame, songs_df: pd.DataFrame) -> None:
     ctrl_col, viz_col = st.columns([1.08, 1.0], gap="large")
 
     with ctrl_col:
+        for key in ("happiness", "energy", "emotion", "relaxation"):
+            st.session_state[f"_disc_{key}"] = float(st.session_state[key])
+
         st.markdown("#### 2. Fine-Tune Mood Sliders (0–10)")
         h = st.slider(
             "😄 Happiness",
             min_value=0.0,
             max_value=10.0,
             step=0.5,
-            key="happiness",
+            key="_disc_happiness",
             on_change=_sync_preset_from_sliders,
+            args=("happiness",),
         )
         en = st.slider(
             "⚡ Energy",
             min_value=0.0,
             max_value=10.0,
             step=0.5,
-            key="energy",
+            key="_disc_energy",
             on_change=_sync_preset_from_sliders,
+            args=("energy",),
         )
         em = st.slider(
             "💖 Emotion",
             min_value=0.0,
             max_value=10.0,
             step=0.5,
-            key="emotion",
+            key="_disc_emotion",
             on_change=_sync_preset_from_sliders,
+            args=("emotion",),
         )
         rx = st.slider(
             "🌿 Relaxation",
             min_value=0.0,
             max_value=10.0,
             step=0.5,
-            key="relaxation",
+            key="_disc_relaxation",
             on_change=_sync_preset_from_sliders,
+            args=("relaxation",),
         )
 
         # Action buttons (callbacks run before widgets instantiate — avoids session state errors)
