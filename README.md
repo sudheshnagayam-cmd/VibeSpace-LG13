@@ -1,5 +1,14 @@
 # VibeSpace — Movie/Song Vibe Recommender
 
+## Live Application
+
+**Live Demo:** [Launch VibeSpace](https://vibespacelg13.streamlit.app/)
+
+**GitHub Repository:** [View Source Code](https://github.com/sudheshnagayam-cmd/VibeSpace-LG13)
+
+The application is deployed on Streamlit Community Cloud
+and can be accessed directly through a web browser.
+
 ## Academic Project Details
 
 - **University:** Aurora University
